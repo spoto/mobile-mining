@@ -1,0 +1,229 @@
+%% 
+%% Copyright 2007-2024 Elsevier Ltd
+%% 
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.3 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.3 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+%% Template article for Elsevier's document class `elsarticle'
+%% with numbered style bibliographic references
+%% SP 2008/03/01
+%% $Id: elsarticle-template-num.tex 249 2024-04-06 10:51:24Z rishi $
+%%
+\documentclass[preprint,12pt]{elsarticle}
+
+%% Use the option review to obtain double line spacing
+%% \documentclass[authoryear,preprint,review,12pt]{elsarticle}
+
+%% Use the options 1p,twocolumn; 3p; 3p,twocolumn; 5p; or 5p,twocolumn
+%% for a journal layout:
+%% \documentclass[final,1p,times]{elsarticle}
+%% \documentclass[final,1p,times,twocolumn]{elsarticle}
+%% \documentclass[final,3p,times]{elsarticle}
+%% \documentclass[final,3p,times,twocolumn]{elsarticle}
+%% \documentclass[final,5p,times]{elsarticle}
+%% \documentclass[final,5p,times,twocolumn]{elsarticle}
+
+%% For including figures, graphicx.sty has been loaded in
+%% elsarticle.cls. If you prefer to use the old commands
+%% please give \usepackage{epsfig}
+
+%% The amssymb package provides various useful mathematical symbols
+\usepackage{amssymb}
+%% The amsmath package provides various useful equation environments.
+\usepackage{amsmath}
+%% The amsthm package provides extended theorem environments
+%% \usepackage{amsthm}
+
+%% The lineno packages adds line numbers. Start line numbering with
+%% \begin{linenumbers}, end it with \end{linenumbers}. Or switch it on
+%% for the whole article with \linenumbers.
+%% \usepackage{lineno}
+
+\usepackage{amssymb,amsmath,amsthm,amsfonts}
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\usepackage{mathtools} % Bonus
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{url}
+\usepackage{mathtools}
+\usepackage{relsize}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\usetikzlibrary{arrows.meta}
+
+\usepackage[ruled,vlined]{algorithm2e}
+\SetKwInOut{Input}{Input}
+\SetKwInOut{Output}{Output}
+\SetKwInOut{Ensures}{Ensures}
+\SetKwInOut{Throws}{Throws}
+\SetKw{Throw}{throw}
+\SetKw{ThrowsKw}{throws}
+\SetKw{Continue}{continue}
+\SetKw{Var}{var}
+\SetKw{Or}{or}
+\SetKw{And}{and}
+\SetKw{Not}{not}
+\SetKw{record}{record}
+\SetKwProg{function}{function}{}{end}
+\SetKwProg{procedure}{procedure}{}{end}
+\SetKwProg{thread}{thread}{}{end}
+\SetKwProg{try}{try}{}{}
+\SetKwProg{catch}{catch}{}{end}
+\SetKwProg{forever}{forever}{}{end}
+\SetKwProg{synchronized}{synchronized}{}{end}
+
+\DeclareUrlCommand\email{\urlstyle{tt}}
+\DeclareUrlCommand\website{\urlstyle{same}}
+\DeclareUrlCommand\directory{\urlstyle{same}}
+\newcommand{\hash}{{\mathit{hash}}}
+\newcommand{\difficulty}{{\mathit{difficulty}}}
+\newcommand{\delay}{{\mathit{delay}}}
+\newcommand{\ie}{\emph{i.e.}\@}
+\newcommand{\wrt}{\emph{wrt.}\@}
+\newcommand{\Challenges}{{\mathsf{Challenges}}}
+\newcommand{\generation}{{\mathit{generation}}}
+
+\colorlet{lightred}{red!50!white}
+\colorlet{verylightred}{red!20!white}
+\colorlet{verylightyellow}{yellow!20!white}
+\colorlet{verylightviolet}{violet!20!white}
+\colorlet{verylightgreen}{green!20!white}
+\colorlet{verylightgray}{gray!20!white}
+
+\newcommand{\computer}{\includegraphics[width=1.3cm]{pictures/computer}}
+\newcommand{\leftArrow}{\includegraphics[width=0.6cm]{pictures/left_arrow}}
+\newcommand{\signature}{\includegraphics[width=0.3cm]{pictures/signature}}
+\newcommand{\leftplug}{\includegraphics[width=0.7cm]{pictures/plug_left}}
+\newcommand{\rightplug}{\includegraphics[width=0.7cm]{pictures/plug_right}}
+\newcommand{\ssd}{\includegraphics[width=0.8cm]{pictures/ssd}}
+\newcommand{\numberofscoops}{{\#\mathit{scoops}}}
+\newcommand{\scoop}{{\mathit{scoop}}}
+\newcommand{\scoops}{{\mathit{scoops}}}
+\newcommand{\scoopnumber}{{\mathit{scoopNumber}}}
+\newcommand{\deadline}{{\mathit{deadline}}}
+\newcommand{\Scoops}{{\mathsf{Scoops}}}
+\newcommand{\Nonces}{{\mathsf{Nonces}}}
+\newcommand{\nat}{\mathbb{N}}
+\newcommand{\nonce}{{\mathit{nonce}}}
+\newcommand{\Prologs}{{\mathsf{Prologs}}}
+\newcommand{\private}{{\mathit{private}}}
+\newcommand{\public}{{\mathit{public}}}
+\newcommand{\chainid}{{\mathit{chainId}}}
+\newcommand{\PrivateKeys}{{\mathsf{PrivateKeys}}}
+\newcommand{\PublicKeys}{{\mathsf{PublicKeys}}}
+\newcommand{\seed}{{\mathit{seed}}}
+\newcommand{\finalhash}{{h_{\mathit{final}}}}
+\newcommand{\Plots}{{\mathsf{Plots}}}
+\newcommand*\xor{\oplus}
+\newcommand{\nonces}{{\mathit{nonces}}}
+\newcommand{\challenge}{{\mathit{challenge}}}
+\newcommand{\beat}{{\mathit{beat}}}
+\newcommand{\Deadlines}{{\mathsf{Deadlines}}}
+\newcommand{\size}{{\mathit{size}}}
+\newcommand{\waitingtime}{{\mathit{waitingTime}}}
+\newcommand{\plot}{{\mathit{plot}}}
+\newcommand{\key}{{\mathit{key}}}
+
+\DeclareMathOperator*{\append}{\bowtie}
+
+\journal{Blockchain: Research and Applications}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Mokaminter: A Mobile Miner for Proof of Space}
+
+%% use optional labels to link authors explicitly to addresses:
+%% \author[label1,label2]{}
+%% \affiliation[label1]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+%%
+%% \affiliation[label2]{organization={},
+%%             addressline={},
+%%             city={},
+%%             postcode={},
+%%             state={},
+%%             country={}}
+
+\author[univr]{Fausto Spoto}
+\author[bict]{Ana Lucia Zandomeneghi}
+\author[bict]{Jos\'e Renato de Oliveira Lima}
+
+\affiliation[univr]{
+  organization={Dipartimento di Informatica, Universit\`a di Verona},
+  city={Verona},
+  country={Italy}
+}
+
+\affiliation[bict]{
+  organization={Bacharelado Interdisciplinar em Ci\^encia e Tecnologia (BICT), UFMA},
+  city={S\~ao Lu\'{\i}s do Maranh\~ao},
+  country={Brazil}
+}
+
+\begin{abstract}
+This paper advocates the use of mobile devices, such as telephone and
+  tablets, for blockchain mining, for the specific case of proof of space
+  consensus.
+  Such devices are a large and cheap hardware base, which is
+  interesting to start up a new blockchain, when it is
+  hard to convince people to install complex software
+  on a continuously connected computer. Moreover, they allow mining in less fortunate
+  countries, where powerful hardware is not available.
+  This paper acknowledges that mainstream mobile devices
+  have limitations that make most mining algorithms impractical,
+  with the notable exception of proof of space. The latter preallocates
+  large data on disk, later used for inexpensive mining,
+  in terms of minimal CPU and RAM requirements and minimal
+  data exchange costs: this
+  copes with the constrained resources of a mobile device.
+  This paper presents our new Android app, called Mokaminter,
+  for mining for blockchains based
+  on the generic Mokamint proof of space engine.
+  It experimentally confirms its low costs and reduced battery use.
+  To the best of our knowledge,
+  Mokaminter is the first mobile app for mining.
+\end{abstract}
+
+\begin{keyword}
+  blockchain \sep
+  proof of space \sep
+  mining \sep
+  mobile mining \sep
+  energy consumption
+\end{keyword}
+
+\end{frontmatter}
+
+\input{introduction}
+\input{related}
+\input{mining}
+\input{proof_of_space}
+\input{mokaminter}
+\input{experiments}
+\input{conclusion}
+
+\section*{Declaration on Generative AI}
+  The authors have not employed any Generative AI tools.
+
+\bibliography{biblio}
+
+\end{document}

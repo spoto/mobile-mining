@@ -1,23 +1,31 @@
 \section{Mokamint and its Proof of Space Mining Algorithm}\label{sec:pos}
 
 Mokamint uses a mining algorithm based on a specific instance of proof of space,
-derived from Signum's~\cite{signum}. Its formalization has already been published elsewhere~\cite{Spoto25}
-and is well beyond the space limit of the present short paper. This section
-reports only a minimal, simplified formalization, enough to understand the way mining works.
-The reader is referred to~\cite{Spoto25} for more details.
+derived from Signum's~\cite{signum}. Its formalization has already been published elsewhere~\cite{Spoto25,Spoto26}.
+Therefore, this section
+reports only the part of the formalization that is useful for understanding how the Mokaminter
+app works. The reader is referred to~\cite{Spoto25,Spoto26} for more details.
 
 \vspace{0.5ex}\noindent\textbf{Plotting phase.}
 %
-Each miner runs the plotting phase first and only once, to create a \emph{plot file} on disk.
+Each miner runs the plotting phase first and only once, before strating mining,
+in order to create a large \emph{plot file} on disk.
 This phase must be expensive, so that the plot cannot be recomputed on the fly during the
-subsequent mining phase and must remain on disk.
-A plot is a set of \emph{nonces} (Fig.~\ref{fig:waiting_time}), for distinct progressive numbers.
-A nonce has a progressive number
+subsequent mining phase, between the construction of a block and that of the subsequent block,
+and must remain on disk.
+A plot is a set of \emph{nonces} (Fig.~\ref{fig:waiting_time}), enumerated with distinct progressive numbers.
+A nonce has its progressive number
 and a byte array split into $4096$ \emph{scoops}. Each scoop is a pair of hashes.
 %
 \begin{definition}[Scoop, Nonce]\label{def:scoop_nonce}
-  The set of \emph{scoops} is $\Scoops=\{\langle h_1,h_2\rangle\mid h_1,h_2\text{ are hashes}\}$
-  and the set of \emph{nonces} is $\Nonces=\{\langle p,\scoops\rangle\mid p\in\nat\text{ and }\scoops\in\Scoops^{4096}\}$.
+  The set of \emph{scoops} is
+  \[
+  \Scoops=\{\langle h_1,h_2\rangle\mid h_1,h_2\text{ are hashes}\}
+  \]
+  and the set of \emph{nonces} is
+  \[
+  \Nonces=\{\langle p,\scoops\rangle\mid p\in\nat\text{ and }\scoops\in\Scoops^{4096}\}.
+  \]
 \end{definition}
 %
 \begin{figure}[t]
@@ -54,44 +62,44 @@ and a byte array split into $4096$ \emph{scoops}. Each scoop is a pair of hashes
       \draw [thick] (-0.5,4.5) rectangle +(1.75,0.5);
       \draw (0.4,4.75) node {$\nonce_0$};
       \draw[->] (1.5,4.75) -- +(0.25,0);
-      \draw (4.3,4.75) node {waiting time of $\nonce_0$ \wrt{} $\langle i,\gamma\rangle$};
+      \draw (5,4.75) node {waiting time of $\nonce_0$ \wrt{} $\langle i,\gamma\rangle$};
 
       \draw [thick] (-0.5,4) rectangle +(1.75,0.5);
       \draw (0.4,4.25) node {$\nonce_1$};
       \draw[->] (1.5,4.25) -- +(0.25,0);
-      \draw (4.3,4.25) node {waiting time of $\nonce_1$ \wrt{} $\langle i,\gamma\rangle$};
+      \draw (5,4.25) node {waiting time of $\nonce_1$ \wrt{} $\langle i,\gamma\rangle$};
 
       \draw [thick] (-0.5,3.5) rectangle +(1.75,0.5);
       \draw (0.4,3.75) node {$\nonce_2$};
       \draw[->] (1.5,3.75) -- +(0.25,0);
-      \draw (4.3,3.75) node {waiting time of $\nonce_2$ \wrt{} $\langle i,\gamma\rangle$};
+      \draw (5,3.75) node {waiting time of $\nonce_2$ \wrt{} $\langle i,\gamma\rangle$};
 
       \draw [thick] (-0.5,3) rectangle +(1.75,0.5);
       \draw (0.4,3.25) node {$\nonce_3$};
       \draw[->] (1.5,3.25) -- +(0.25,0);
-      \draw (4.3,3.25) node {waiting time of $\nonce_3$ \wrt{} $\langle i,\gamma\rangle$};
+      \draw (5,3.25) node {waiting time of $\nonce_3$ \wrt{} $\langle i,\gamma\rangle$};
 
       \draw (0.4,2.375) node {$\vdots$};
       \draw [dashed] (-0.5,1.5) rectangle +(1.75,1.5);
-      \draw (4.3,2.375) node {$\vdots$};
+      \draw (5,2.375) node {$\vdots$};
 
       \draw [thick] (-0.5,1) rectangle +(1.75,0.5);
       \draw (0.4,1.25) node {$\nonce_{n-3}$};
       \draw[->] (1.5,1.25) -- +(0.25,0);
-      \draw (4.475,1.25) node {waiting time of $\nonce_{n-3}$ \wrt{} $\langle i,\gamma\rangle$};
+      \draw (5.15,1.25) node {waiting time of $\nonce_{n-3}$ \wrt{} $\langle i,\gamma\rangle$};
 
       \draw [thick] (-0.5,0.5) rectangle +(1.75,0.5);
       \draw (0.4,0.75) node {$\nonce_{n-2}$};
       \draw[->] (1.5,0.75) -- +(0.25,0);
-      \draw (4.475,0.75) node {waiting time of $\nonce_{n-2}$ \wrt{} $\langle i,\gamma\rangle$};
+      \draw (5.15,0.75) node {waiting time of $\nonce_{n-2}$ \wrt{} $\langle i,\gamma\rangle$};
 
       \draw [thick] (-0.5,0) rectangle +(1.75,0.5);
       \draw (0.4,0.25) node {$\nonce_{n-1}$};
       \draw[->] (1.5,0.25) -- +(0.25,0);
-      \draw (4.475,0.25) node {waiting time of $\nonce_{n-1}$ \wrt{} $\langle i,\gamma\rangle$};
+      \draw (5.15,0.25) node {waiting time of $\nonce_{n-1}$ \wrt{} $\langle i,\gamma\rangle$};
 
       \draw [decorate,decoration={brace,amplitude=4pt},thick,xshift=0.1cm,yshift=0pt]
-      (7.2,5) -- (7.2,0) node [midway,right,xshift=.2cm] {$\min$};
+      (8.4,5) -- (8.4,0) node [midway,right,xshift=.2cm] {$\min$};
 
     \end{tikzpicture}
   \end{center}
@@ -102,8 +110,9 @@ and a byte array split into $4096$ \emph{scoops}. Each scoop is a pair of hashes
     is the minimal waiting time among those of its nonces.}\label{fig:waiting_time}
 \end{figure}
 %
-A \emph{prolog} identifies the parties involved in mining: the peer, the miner
-and the chain identifier of the blockchain for which mining will be performed.
+A \emph{prolog} identifies the parties involved in mining: the peer and the miner
+(thorugh their public key) and the chain identifier (a string)
+of the blockchain for which mining will be performed.
 %
 \begin{definition}[Prolog]\label{def:prolog}
   The set of \emph{prologs} is
@@ -111,9 +120,12 @@ and the chain identifier of the blockchain for which mining will be performed.
   \Prologs=\left\{\langle\mathit{key}_\public^{\mathit{peer}},
   \mathit{key}_\public^{\mathit{miner}},\chainid\rangle\left|\begin{array}{l}
   \text{where $\mathit{key}_\public^{\mathit{peer}}$
-    and $\mathit{key}_\public^{\mathit{miner}}$ are the public keys}\\
-  \text{that identify a peer and a miner, respectively,}\\
-  \text{and $\chainid$ is the chain identifier of a blockchain}
+    and $\mathit{key}_\public^{\mathit{miner}}$}\\
+  \text{are the public keys}\\
+  \text{that identify a peer}\\
+  \text{and a miner, respectively,}\\
+  \text{and $\chainid$ is the chain}\\
+  \text{identifier of a blockchain}
   \end{array}\right.\right\}.
   \]
 \end{definition}
@@ -123,8 +135,8 @@ Therefore, a miner cannot use the same plot for mining for more peers or for mor
 Def.~\ref{def:nonce_construction} formalizes the construction of a nonce,
 given its progressive number $p$ and prolog $\pi$.
 It computes a sequence of hashes from a $\seed$ that includes $p$ and $\pi$
-(steps~\ref{step:nonce_construction:seed}
-and~\ref{step:nonce_construction:first_hash}).
+(steps~\ref{step:nonce_construction:seed} and~\ref{step:nonce_construction:first_hash},
+where $\bowtie$ is the concatenation of elements to build a sequence).
 It constructs a \emph{final} hash as a digest of
 all such hashes (step~\ref{step:nonce_construction:final_hash}) that uses to modify
 the original sequence of hashes (step~\ref{step:nonce_construction:modify}, where $\xor$
@@ -137,10 +149,10 @@ time/memory tradeoff attack~\cite{ParkKFGAP18}.
 %
 \begin{definition}[$\nonce(p,\pi)$]\label{def:nonce_construction}
   Given $p\in\mathbb{N}$ and $\pi\in\Prologs$, the \emph{nonce for $p$ and $\pi$} is
-  $
+  \[
   \nonce(p,\pi)=\langle p,\langle h_0,h_1\rangle\append
-  \cdots\append\langle h_{2\cdot 4096-2},h_{2\cdot 4096-1}\rangle\rangle\in\Nonces
-  $,
+  \cdots\append\langle h_{2\cdot 4096-2},h_{2\cdot 4096-1}\rangle\rangle\in\Nonces,
+  \]
   where the hashes $h_0,\ldots,h_{2\cdot 4096-1}$ are constructed as follows:
   %
   \begin{enumerate}
@@ -169,7 +181,7 @@ a new block \textbf{next},
 it derives from $\xi$ a \emph{challenge} that sends to its miners
 (Fig.~\ref{fig:mining}). Each miner uses
 the challenge to find the nonce with the minimal waiting time among those
-in its plot (Fig.~\ref{fig:waiting_time}) and sends it to the peer as answer
+in its plot (Fig.~\ref{fig:waiting_time}) and sends it to the peer as its answer
 (Fig.~\ref{fig:mining}).
 The peer selects the nonce with the minimal waiting time
 among those received from its miners, use it to build \textbf{next}, waits for the
@@ -178,20 +190,24 @@ and then gossips \textbf{next} to its peers.
 That is, the miner that provided the nonce with the minimal waiting time wins the
 competition.
 Therefore, it is in the miners' interest to create larger plots in the
-plotting phase, since these induce, statistically, shorter waiting times
+plotting phase (\ie{}, to allocate more disk space for mining),
+since these induce, statistically, shorter waiting times
 during the mining phase (Fig.~\ref{fig:waiting_time}).
 %
 \begin{definition}[Challenge]\label{def:challenge}
-  The set of \emph{challenges} is $\Challenges=\{\langle i,\gamma\rangle\mid 0\le i<4096\text{ and $\gamma$ is a hash}\}$.
+  The set of \emph{challenges} is
+  \[
+    \Challenges=\{\langle i,\gamma\rangle\mid 0\le i<4096\text{ and $\gamma$ is a hash}\}.
+  \]
   Each peer computes the challenge
   for expanding the best chain of blocks $\xi$ from the identifiers of the creators of the blocks in $\xi$
-  and from the length of $\xi$ (see~\cite{Spoto25} for a formal definition).
+  and from the length of $\xi$ (see~\cite{Spoto25,Spoto26} for a formal definition).
   The waiting time of a nonce \wrt{} a challenge $\langle i,\gamma\rangle$
   is $\hash(\scoop_i\append\gamma)$ (Fig.~\ref{fig:waiting_time}).
 \end{definition}
 %
 Nonces are relatively big (around $262$~KB) to be stored inside each block and exchanged with miner(s)
-(Fig.~\ref{fig:mining}). Therefore, more compact \emph{deadlines} are used, which
+(Fig.~\ref{fig:mining}). Therefore, more compact data structures, called \emph{deadlines}, are used, which
 carry the information needed
 to reconstruct the represented nonce (progressive $p$ and prolog $\pi$, see Def.~\ref{def:nonce_construction}).
 Therefore, in Fig.~\ref{fig:mining}, a miner
@@ -199,9 +215,16 @@ will actually send back to the peer a small deadline $\delta(\nonce,\pi)$ rather
 and the peer will actually store deadlines in blocks, not nonces.
 %
 \begin{definition}[Deadline]\label{def:deadline}
-  The set of \emph{deadlines} is $\Deadlines=\{\langle p,\pi\rangle\mid p\in\nat\text{ and }\pi\in\Prologs\}$.
-  Given a $\nonce$ built for $\pi$, its compact representation is
-  the deadline $\delta(\nonce,\pi)=\langle\nonce.p,\pi\rangle$.
+  The set of \emph{deadlines} is
+  \[
+  \Deadlines=\{\langle p,\pi\rangle\mid p\in\nat\text{ and }\pi\in\Prologs\}.
+  \]
+  Given a $\nonce$ built for $\pi$, its compact representation is the deadline
+  \[
+  \delta(\nonce,\pi)=\langle\nonce.p,\pi\rangle.
+  \]
+  Conversely, the nonce represented by a deadline $\langle p,\pi\rangle$
+  is computed through the algorithm in Def.~\ref{def:nonce_construction}.
 \end{definition}
 
 \begin{algorithm}[t]
@@ -226,8 +249,9 @@ and the peer will actually store deadlines in blocks, not nonces.
 \end{algorithm}
 
 Alg.~\ref{alg:deadline_mining} is the mining phase, executed inside a dedicated thread
-by each miner $M$ connected to a peer $P$. It is an infinite loop that
-waits for a challenge (step~\ref{step:deadline_mining:wait}), finds the best nonce
+by each miner $M$ connected to a peer $P$ (Fig.~\ref{fig:mining}). It is an infinite loop that
+waits to receive a challenge from the peer (step~\ref{step:deadline_mining:wait}),
+finds the best nonce
 for that challenge among those in the precomputed plot stored on disk
 (step~\ref{step:deadline_mining:minimize}), and sends back to $P$ the deadline
 corresponding to that nonce (step~\ref{step:deadline_mining:compute_deadline}).
@@ -235,7 +259,15 @@ At step~\ref{step:deadline_mining:minimize}, this algorithm
 consults only the $i$\textit{th} scoops to compute the waiting time
 (Fig.~\ref{fig:waiting_time}) and that is why that step is cheap and quick.
 As a consequence, the life of a miner consists almost only in waiting, idle,
-at step~\ref{step:deadline_mining:wait}: no CPU computation and no disk activity.
-This explains its minimal energy-consumption.
+at step~\ref{step:deadline_mining:wait}: it does not perform almost any
+CPU computation nor disk activity.
+This explains its minimal energy-consumption and suggests that it can run in a mobile device.
 Sec.~\ref{sec:experiments} confirms this experimentally.
 
+This article is interested on the miner's side only, that performs Alg.~\ref{alg:deadline_mining}.
+It does not discuss instead much of the peer's side, that receives deadlines from the miners,
+tranforms them back into nonces, selects that with the minimal waiting time
+(Fig.~\ref{fig:waiting_time}), waits for that time to elapse and finally publishes a new block with that
+deadline, hoping to have been the fastest among all peers. For further details on the peer's side,
+and the structure of the blocks and of the blockchain, please refer to~\cite{Spoto25,Spoto26}.
+As far as miners are concerned, all is described in this section.

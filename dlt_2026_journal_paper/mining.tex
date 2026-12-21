@@ -1,32 +1,45 @@
 \section{An Abstract Presentation of Mining}\label{sec:mining}
 
-Different mining algorithms fit inside the uniform setting of a game
-played, concurrently, by the peers of a blockchain network, with the
-goal to decide which peer may add a \textbf{next} block to the best chain $\xi$:
+Blockchain peers create (\emph{mine}) new blocks at regular time intervals.
+Different mining algorithms fit inside the uniform setting of a competitive game,
+played, concurrently and independently, by the peers of a blockchain network, whose
+goal is to decide which peer may add a \emph{valid} \textbf{next}
+block to a chain of blocks $\xi$. \emph{Valid} means that it respects
+all \emph{consensus rules}. For instance,
+\textbf{next} must point back to an existing block and the height of \textbf{next} must be the height
+of the top of $\xi$ plus one. The mining competition works in terms of:
 %
 \begin{itemize}
-\item \emph{challenge}: compute from $\xi$, deterministically, a challenge for \textbf{next};
-\item \emph{answer}: create, if possible, a \textbf{next} that satisfies the challenge;
-\item \emph{competition}: among more possible \textbf{next}s, choose the \emph{best} one
-  \wrt{} some notion of chain quality.
+\item \emph{challenge}: from the chain $\xi$,
+  compute, deterministically, a challenge for its \textbf{next} block;
+\item \emph{answer}: create, if possible,
+  a valid \textbf{next} block that satisfies the challenge;
+\item \emph{competition}: if there are more possible \textbf{next} blocks, prefer the \emph{best}
+  one \wrt{} some notion of chain quality.
 \end{itemize}
 %
-Each peer plays this game, whispers its resulting \textbf{next} to its
-connected peers and receives the \textbf{next} of its connected peers. In case
-of more alternative \textbf{next}s, the competition rule lets a
-winner emerge, reaching consensus.
+Each peer runs this mining algorithm and gossips its resulting \textbf{next} to its
+connected peers, while at the same time receiving the \textbf{next} of its connected peers. In case
+of more alternative \textbf{next} blocks, either mined by the peer or received
+from a connected peer, the competition rule above identifies a
+winner. This gives rise to a \emph{consensus algorithm} that uses the mining
+algorithm as a subroutine.
+
 For proof of work, the challenge is a new block and a $\difficulty$
 value and the answer is to rotate some fields of the new block in such a way that
-its hash becomes smaller than $\difficulty$. For the competition, the block with the
-smallest hash wins.
+its hash becomes larger than $\difficulty$. For the competition, the block with the
+largest hash wins. The rotation of all possible nonces, with corresponding recomputation of the
+block hash, explains why proof of work is a brute-force, energy-intensive algorithm.
+
 For proof of stake, it is generally accepted that there is
 \emph{no} mining~\cite{Kwon14}, but a challenge is actually the index $i$ of a validator,
-derived from $\xi$ often through a simple round-robin. The $i$th validator may create
+derived from $\xi$ often in a simple round-robin order. The $i$th validator may create
 \textbf{next}, while the others shall wait for that \textbf{next}.
 This process is often enriched with a Byzantine protocol
 of pre-votes and pre-commits~\cite{Kwon14}.
-Finally, proof of space, as presented in~\cite{Spoto25},
-is based on the idea that \textbf{next} must contain
+
+Finally, for proof of space, as presented in~\cite{Spoto25},
+the block \textbf{next} must contain
 a data structure, called \emph{nonce}, that can quickly be chosen among a
 set of precomputed nonces on disk. The mining game in this case is:
 %
@@ -34,15 +47,19 @@ set of precomputed nonces on disk. The mining game in this case is:
 \item \emph{challenge}: compute a challenge data structure from $\xi$ (see Sec.~\ref{sec:pos});
 \item \emph{answer}: provide the precomputed nonce
   that minimizes its \emph{waiting time} \wrt{} the challenge;
-\item \emph{competition}: among more \textbf{next}s, choose the one whose
+\item \emph{competition}: if there are more \textbf{next}s, choose that whose
   nonce has the minimal waiting time.
 \end{itemize}
 %
-The key point of this mining algorithm
-is that the computation of the nonces is so expensive
-that it cannot be done on the fly, for each mined block, but rather
-once and for all, before starting mining:
-they remain on disk to answer, quickly, mining challenges.
+The key point here is that the computation of the waiting time is quick and efficient.
+Instead, the creation of the plot is so expensive
+that it cannot be done repeatedly on the fly,
+in the time interval between a block and the next, but it must be performed
+once and for all, before starting mining. The plot must remain in the local disk space of the miner
+to answer, quickly, mining challenges, which occurs in a fraction of second by only accessing a small
+portion of the plot file. For the rest of the time, the miner and its disk remain idle, waiting for the
+next challenge.
+This is why this mining algorithm is energy-efficient, after the plot has been created.
 
 This abstract presentation of mining clarifies
 that mining is a subroutine whose input is the challenge derived from the best
@@ -52,22 +69,28 @@ Fig.~\ref{fig:mining} shows that
 the miner that provides the answer to create \textbf{next}
 and the peer that actually creates \textbf{next}
 are logically separate cooperating software parts. Note that miners do not store
-blocks nor the blockchain; they do not even have a database: the peer deals with such topics.
+blocks nor the blockchain; they do not even need a database: the peer deals with such topics.
+In our case, the peer is an instance of the Mokamint engine and the miners are
+instance of the Mokaminter app (or of a desktop miner, but we do not consider this here
+since it is the traditional approach, not relevant here).
+But Fig.~\ref{fig:mining} is much more general, and can be applied
+to any architecture where peers and miners are distinct software parts, although we are
+not aware of any other blockchain where the miners can be apps for a mobile device.
 
 \begin{figure}[t]
   \begin{center}
     \begin{tikzpicture}
-      \draw [fill=verylightviolet,thick] (-1,-0.3) rectangle +(4,4.7);
-      \draw (1,3.2) node {blockchain peer};
-      \draw (1,2.8) node {(Mokamint)};
-      \draw (1,1.9) node {{\small (deals with networking,}};
-      \draw (1,1.5) node {{\small consensus}};
-      \draw (1,1.1) node {{\small and application;}};
-      \draw (1,0.7) node {{\small stores the blockchain)}};
+      \draw [fill=verylightviolet,thick] (-2,-0.3) rectangle +(5,4.7);
+      \draw (0.5,3.2) node {blockchain peer};
+      \draw (0.5,2.8) node {(Mokamint)};
+      \draw (0.5,1.9) node {{\small (deals with networking,}};
+      \draw (0.5,1.5) node {{\small consensus}};
+      \draw (0.5,1.1) node {{\small and application;}};
+      \draw (0.5,0.7) node {{\small stores the blockchain)}};
 
-      \draw [fill=verylightred,thick] (7,3) rectangle +(2.2,0.8);
-      \draw (8.1,3.6) node {$\text{miner}_1$};
-      \draw (8.1,3.23) node {(Mokaminter)};
+      \draw [fill=verylightred,thick] (7,3) rectangle +(3.0,0.8);
+      \draw (8.5,3.6) node {$\text{miner}_1$};
+      \draw (8.5,3.23) node {(Mokaminter)};
       \draw[->, thick] (3,3.65) -- (7,3.65);
       \draw (5.25,3.85) node {{\small challenges}};
       \draw[<-, thick] (3,3.15) -- (7,3.15);
@@ -76,9 +99,9 @@ blocks nor the blockchain; they do not even have a database: the peer deals with
 
       \draw (8.0,2.075) node {$\vdots$};
 
-      \draw [fill=verylightred,thick] (7,0.35) rectangle +(2.2,0.8);
-      \draw (8.1,0.95) node {$\text{miner}_n$};
-      \draw (8.1,0.56) node {(Mokaminter)};
+      \draw [fill=verylightred,thick] (7,0.35) rectangle +(3.0,0.8);
+      \draw (8.5,0.95) node {$\text{miner}_n$};
+      \draw (8.5,0.56) node {(Mokaminter)};
       \draw[->, thick] (3,1.0) -- (7,1.0);
       \draw (5.25,1.2) node {{\small challenges}};
       \draw[<-, thick] (3,0.5) -- (7,0.5);
@@ -87,7 +110,11 @@ blocks nor the blockchain; they do not even have a database: the peer deals with
     \end{tikzpicture}
   \end{center}
   \caption{Blockchain peer and miner(s) as separate software parts, possibly
-    running in different machines connected through a network.}\label{fig:mining}
+    running in different machines connected through a network.
+    In this article, the peer is an instance of the Mokamint software and the miners
+    are instances of the Mokaminter app for a mobile device.
+    In reality, miners can also be desktop software, but we do not consider
+    that case in this article, since it is the traditional situation.}\label{fig:mining}
 \end{figure}
 
 Traditionally, peer and miners work in the same machine,
@@ -101,7 +128,7 @@ Currently, miners run on specialized, very expensive hardware. The goal of this 
 is to allow them to run inside a mainstream mobile device as well.
 But this might result impossible or impractical,
 depending on the mining algorithm. Let us consider the various
-mining algorithms discussed in Sec.~\ref{sec:introduction}.
+mining algorithms discussed above.
 
 \vspace{0.5ex}\noindent\textbf{Proof of work.}
 %
@@ -125,10 +152,12 @@ not seem of any practical interest.
 \vspace{0.5ex}\noindent\textbf{Proof of space.}
 %
 In this case, mining uses disk space, but no significant
-CPU power or disk activity. Currently, mobile devices have an average disk space
+CPU power nor disk activity (only a small portion of the plot is accessed at each challenge).
+Currently, mobile devices have an average disk space
 of 256~GB, smaller than the average 1000~GB of desktop computers but still significant.
-Moreover, the proof of space in~\cite{Spoto25} uses small challenges (around 64~bytes)
+Moreover, the proof of space in~\cite{Spoto25,Spoto26} uses small challenges (around 64~bytes)
 and answers (nonces compacted into \emph{deadlines} of around 200~bytes).
 The block being created is not needed for mining. This makes proof of space
 ideal for a mobile miner with limited resources and that
-is why it has been chosen for the implementation of our Mokaminter miner app.
+is why the one implemented by Mokamint it has been chosen
+for working with our Mokaminter miner app.

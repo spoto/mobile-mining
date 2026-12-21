@@ -1,37 +1,121 @@
 \section{Related Work}\label{sec:related_work}
 
-Proof of space is a mining algorithm where disk (currently SSD) space
+The original proof of work mining algorithm of Bitcoin~\cite{DworkN92,Nakamoto08}
+is a brute-force technique that requires miners to perform an expensive
+CPU-bound computation. As a consequence, the electricity consumption of the
+Bitcoin network has skyrocketed along the years.
+
+Proof of space is an alternative mining algorithm where disk (currently SSD) space
 is used instead of CPU power.
 It is energetically more efficient than proof of work and
-more decentralized than proof of stake.
-A preliminary \emph{plotting phase}, that must be expensive, allocates large data on disk,
-which is later used in a cheap
-\emph{mining phase} to quickly answer
+more decentralized than proof of stake. No special
+hardware helps for mining, currently. Moreover, proof of space allows
+one to capitalize on unused memory, for free, while proof of work has always an
+inherent electricity cost.
+Proof of space algorithms should generate answers of
+quality directly proportional to the allocated space, or otherwise they
+suffer from a time/memory tradeoff. Proof of space
+algorithms come with their own drawbacks as well. Namely,
+cheap mining introduces new \emph{nothing-at-stake} security
+attacks~\cite{ParkKFGAP18}, that are instead anti-economic with proof of work
+where computing power can only be dedicated to one mining task.
+The most well-known of such attacks are
+\emph{block grinding}, \emph{challenge grinding} and \emph{newborn} attacks~\cite{TangZDWLG0L19}.
+It has been shown that Mokamint does not suffer from them~\cite{Spoto26}.
+Most formalizations of proof of space~\cite{AtenieseBFG14,DziembowskiFKP15,RenD16} are
+based on challenges against graphs of high pebbling complexity, but
+no actual blockchain has ever been built that way: only SpaceMint~\cite{ParkKFGAP18} exists
+but it is not a blockchain: it is just a minimal non-maintained prototype
+of the theoretical consensus protocol only. Namely, a real graph pebbling blockchain has
+never been implemented, probably because
+the protocol includes an \emph{initialization phase},
+run for each new miner that joins the blockchain,
+which complicates the protocol itself and
+requires to spend cryptocurrency even \emph{before} starting mining;
+and because a mining proof must be included in each block of the blockchain, but such proofs
+are relatively large~\cite{AbusalahACKPR17}:
+kilobytes or even megabytes for proofs created in the initialization phase.
+
+An alternative is Permacoin~\cite{MillerJSPK14}, based on proof of retrievability rather than
+graph pebbling, still in the family of the proof of space algorithms~\cite{RenD16}.
+But neither Permacoin has been implemented: only a prototypical and minimal implementation
+of only its consensus algorithm exists, discontinued in~2014. Neither SpaceMint nor Permacoin
+have been shown to support complex applications such as smart contracts. They have never
+been used in conjunction with a miner on a mobile device.
+
+Chia~\cite{AbusalahACKPR17,CohenP19}, an actual, robust implementation, combines
+space with verifiable delay functions, in a hybrid proof of space and time mechanism.
+The Chia network is running since years and has proved to be one of the few successful
+implementations of proof of space.
+Chia is not a generic tool: no generic API between the peer and the application
+has been presented up to now. Mining on a mobilde device has not been proved to work for Chia
+up to now.
+
+In Filecoin~\cite{Filecoin}, parties commit space and prove, repeatedly,
+that they still hold data in the committed space.
+While Chia is fully-permissionless, Filecoin is
+quasi-permissionless: anybody can participate, but under some requirements.
+
+Our work leverages the proof of space algorithm of Signum~\cite{SignumPlotting}, previously Burstcoin.
+In Signum, a preliminary \emph{plotting phase}, that must be expensive, allocates large data on disk,
+which is later used in a cheap \emph{mining phase} to quickly answer
 block creation challenges received from blockchain peers:
 the probability of creating new blocks on top of the best chain
-is proportional to the allocated data size.
-Pioneering work~\cite{AtenieseBFG14,DziembowskiFKP15} introduced
-formal proofs of persistent storage and showed that
-on-demand recomputations (or \emph{replotting attacks}~\cite{BaigGP25}) are not viable,
-due to high complexity pebbling graphs and Merkle trees:
-any attempt to reduce the allocated space has a prohibitive recomputation cost.
-A subsequent evolution~\cite{RenD16}
-uses \emph{stacked expanders} to reduce the cost
-and simplify proofs. The SpaceMint prototype~\cite{ParkKFGAP18},
-now discontinued, showed the approach feasible and considered
-mitigations to potential attacks, typical of
-proof of space, such as mining on multiple chains and block/challenge grinding.
-Chia~\cite{AbusalahACKPR17,CohenP19}, a more robust implementation, combines
-space with verifiable delay functions, in a hybrid proof of space and time mechanism.
-Filecoin~\cite{Fil24} lets parties commit space and prove, repeatedly,
-that they still hold data in the committed space.
-We build on the proof of space algorithm of Signum~\cite{signum}
-based on the expensive precomputation of
-plot files that later support cheap block creation, as formalized
-in~\cite{Spoto25}. We work with peers built over the generic blockchain
-engine Mokamint~\cite{mokamint-source-code},
-derived from Signum's algorithm, but generic \wrt{} the
-notion of transactions, delegated to an application layer.
+is proportional to the allocated data size. Signum is
+actually deployed and runs continously since~2014. It provides smart contracts on top of its consensus algorithms.
+Its mining algorithm is proof of space but is not based on graph pebbling: instead,
+each miner precomputes a large \emph{plot file}, that is saved locally: it is not shared nor
+stored in blockchain.
+A peer that wants to mine the next block derives a challenge from the current blockchain head
+and challenges a miner for an answer, called
+\emph{deadline}. Such a deadline is a small (less than $200$ bytes) data structure, that can be very quickly
+derived from the plot, with a quality measure
+(its \emph{waiting time}) proportional, on average, to the size of the plot.
+Signum's protocol is attractive since it has no initialization phase (each miner creates its plot file
+independently and off-line) and its answers (deadlines) are very small.
+The key point of Signum is that a recomputation of the plot file
+on the fly, at each challenge for block creation, without any disk allocation (hence in a proof of work style)
+is expensive and slow: too slow when a block needs to be created every few seconds
+or minutes. Specialized hardware might change this in the future but, at the moment, we are only aware
+of an FPGA implementation of the shabal algorithm~\cite{DetreyGK10} used by Signum.
+No ASIC implementation is known. Moreover, what must be implemented in hardware is much more than
+the shabal hashing
+algorithm: it is a complex, iterative algorithm that we will formalize it in Def.~\ref{def:nonce_construction}
+and Def.~\ref{def:plot}. From its inception in~2014 to
+the present day, Signum has only been mined with proof of space.
+Signum was initially presented very informally and its source code was its only
+actual definition. It was so difficult to understand its inner workings that~\cite{ParkKFGAP18}
+warned about a potential block-grinding attack in Signum, but could not prove it because
+a formalization was missing. Only recently a formalization for Signum has been provided~\cite{Spoto25,Spoto26},
+which allowed to prove, for instance, that no block-grinding attack is actually possible with Signum.
+
+Mokamint~\cite{Spoto26,mokamint-source-code},
+is the proof of space peer used in this paper, to which our mobile miner Mokakinter connects.
+Mokamint is not just a reengineering of Signum, since it adds genericity to the software architecture
+of the peer: Mokamint has no fixed set of transactions, cryptocurrency or gas metering, since these
+are specific to the application layer that runs on top of Mokamint, and that allows for instance to
+instantiate the application layer of
+Mokamint to run Hotmoka~\cite{OlivieriST25} or even Bitcoin itself,
+with proof of space consensus
+(see~\cite{Spoto26}). This genericity feature is not present in Signum but
+has been used before in blockchain technology.
+For instance, the original Bitcoin peer could work in a \emph{light} mode
+where it does not perform mining but only keeps limited information about the
+blockchain. In this sense, mining was optional for a Bitcoin peer
+and was delegated to a software
+component, the \emph{miner}, that, in principle, could be separated from the main
+software component of the peer, as in the case of Mokamint.
+But Mokamint uses genericity also at the application level, that is,
+in order to separate the blockchain peer, that deals with networking and
+consensus, from the application, that specifies the transactions
+that can be executed in blockchain and their semantics. This was pioneered
+by Tendermint~\cite{Kwon14,BraithwaiteB0MS20,CasonFM0BP21}, today Ignite,
+a Byzantine blockchain peer
+that does not include any application layer but assumes that one is available
+as an external component, possibly connected through a network. In Tendermint,
+blockchain peer and application communicate through an application programming interface (API).
+Tendermint only supports a Byzantine consensus algorithm, which has been used, for instance, to implement
+a proof of stake consensus network such as Cosmos~\cite{cosmos_web}.
 
 There is a lack of scientific research on the use of mobile devices for blockchain mining.
 In~\cite{LeePSB20}, a system is proposed to build local
@@ -62,3 +146,9 @@ the app is just monitoring),
 or dubious games that promise crypto in exchange of solving tasks
 or watching ads~\cite{bitcoinminerearnrealcrypto-google-play,cryptofortunetycoonbtcminer-google-play}.
 In particular, our search did not find any app for mining \emph{in} a mainstream mobile device.
+
+This is an extended version of the $10$-pages workshop paper presented at
+DLT2026, the \emph{8th Distributed Ledger Technology Workshop}, in June 2026.
+In comparison to that paper, this extended version has a much larger related work
+section (this section), reports a more extended description of Mokamint and its
+proof of space algorithm (Sec.~\ref{sec:pos}) and\ldots

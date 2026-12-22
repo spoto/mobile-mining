@@ -1,18 +1,33 @@
 \section{Experiments}\label{sec:experiments}
 
-This section reports experiments with plotting and mining.
+This section reports experiments of plotting and mining with Mokaminter. They are
+divided in two categories: experiments in the lab and experiments in the wild.
+In the first category, Mokaminter works in comfortable and stable conditions;
+the goal is to understand if mining is actually cheap, without CPU intensive operations,
+and if there is
+anything inherently inferior in mining with a mobile device instead of a
+desktop computer.
+In the second category, the miner is running in a phone concurrently used by a real,
+unexperienced user for her daily activities. The goal is to understand if Mokaminter
+can actually work and mine in a real mobile device, in unpredictable and uncontrobllable
+environmental conditions, in particular in countries where the internet connection is
+not always reliable.
+
+\subsection{Experiments in the lab}\label{sec:experiments_in_the_lab}
+
 We selected a mobile phone, a tablet and a desktop computer, all relatively old devices
 with limited resources. The mobile phone and
-the tablet run the Mokaminter miner, while the desktop computer runs a desktop miner and it has been
-chosen to compare the results of the mobile devices with those of a
-computer with a stable internet connection.
+the tablet run the Mokaminter app, while the desktop computer runs a desktop miner and it has been
+chosen to compare the results of the mobile devices with those of a computer, enjoying more
+computational power.
 
 Fig.~\ref{fig:plotting_phase_experiments} reports results about the plotting phase.
 It confirms that this phase is expensive, as required, with a cost that grows linearly with the
 plot size, as expected since a plot is a collection of nonces
 (Fig.~\ref{fig:waiting_time}). Of course, a faster CPU, such as that of the desktop computer,
-builds the plot in a shorter time (the average plot size used in the known part of the Hotmoka
-mainnet is $2257675$ nonces, at the moment).
+builds the plot in a shorter time.
+For comparison, the average plot size used in the known part of the Hotmoka
+mainnet is $2257675$ nonces, at the moment.
 
 \begin{figure}[t]
   \begin{center}
@@ -20,14 +35,14 @@ mainnet is $2257675$ nonces, at the moment).
       \hline
       \textbf{device} & \textbf{type} & \textbf{nonces} & \textbf{size} & \textbf{time} \\\hline\hline
       Xiaomi 11 Lite 5G NE & phone & 1000 & 0.26~GB & 1m13s \\\hline
-      Xiaomi 11 Lite 5G NE & phone & 5000 & 1.28~GB & 6m03s \\\hline
-      Xiaomi 11 Lite 5G NE & phone & 10000 & 2.56~GB & 12m05s \\\hline\hline
+      Xiaomi 11 Lite 5G NE & phone & 5000 & 1.31~GB & 6m03s \\\hline
+      Xiaomi 11 Lite 5G NE & phone & 10000 & 2.62~GB & 12m05s \\\hline\hline
       Samsung Galaxy Tab S6 Lite & tablet & 1000 & 0.26~GB & 2m15s \\\hline
-      Samsung Galaxy Tab S6 Lite & tablet & 5000 & 1.28~GB & 11m12s \\\hline
-      Samsung Galaxy Tab S6 Lite & tablet & 10000 & 2.56~GB & 22m21s \\\hline\hline
+      Samsung Galaxy Tab S6 Lite & tablet & 5000 & 1.31~GB & 11m12s \\\hline
+      Samsung Galaxy Tab S6 Lite & tablet & 10000 & 2.62~GB & 22m21s \\\hline\hline
       Intel NUC8i5BEH & desktop & 1000 & 0.26~GB & 20s \\\hline
-      Intel NUC8i5BEH & desktop & 5000 & 1.28~GB & 1m40s \\\hline
-      Intel NUC8i5BEH & desktop & 10000 & 2.56~GB & 3m24s \\\hline
+      Intel NUC8i5BEH & desktop & 5000 & 1.31~GB & 1m40s \\\hline
+      Intel NUC8i5BEH & desktop & 10000 & 2.62~GB & 3m24s \\\hline
     \end{tabular}
   \end{center}
   \caption{Results about the plotting phase.
@@ -43,14 +58,14 @@ mainnet is $2257675$ nonces, at the moment).
 Fig.~\ref{fig:mining_phase_experiments} reports results about the mining phase.
 It shows that CPU and RAM costs of Mokaminter are minimal, as well as its
 amount of data exchanged through the network. It shows that answering challenges is quick (as required).
-Finally, it shows that a mobile miner in a phone or tablet, surely experiencing some network swaps
-and disconnections, yields similar mining earnings to those
-of a desktop computer using a reliable home internet connection.
+Finally, it shows that a mobile miner in a phone or tablet
+yields similar mining earnings to those
+of a desktop computer using a reliable wired internet connection.
 The exact earnings may vary
 randomly in different runs, for the probabilistic
 nature of the mining algorithm, but their order of magnitude is similar.
 Note that earnings cannot be expressed in fiat
-currency, since Hotmoka's mokas are not currently exchangeable.
+currency, since Hotmoka's cryptocurrency, named moka, is not exchangeable at the moment.
 
 \begin{figure}[t]
   \begin{center}
@@ -84,19 +99,18 @@ currency, since Hotmoka's mokas are not currently exchangeable.
       \end{tabular} & 3.39~MB & 0.019s & 319.95 \\\hline
     \end{tabular}}
   \end{center}
-  \caption{Results about the mining phase for the mainnet of the Hotmoka blockchain, during $24$ hours of mining,
-    with a plot of $10000$ nonces, performed in our lab.
-    \emph{CPU} is the
-    percent of CPU power used for mining;
+  \caption{Results about the mining phase for the mainnet of the Hotmoka blockchain, based on
+    Mokamint, during $24$ hours of mining, with a plot of $10000$ nonces.
+    \emph{CPU} is the percent of CPU power used for mining;
     \emph{RAM} is the percent (and absolute value) of
-    RAM used for mining; \emph{network} is the amount of data exchanged;
+    RAM used for mining; \emph{network} is the amount of data exchanged for mining;
     \emph{answer} is the average time, in seconds, for answering each challenge
     (steps~\ref{step:deadline_mining:minimize}
     and~\ref{step:deadline_mining:compute_deadline} of Alg.~\ref{alg:deadline_mining});
     \emph{earnings} is the amount of crypto
     earned (expressed in \emph{moka}s, the crypto unit of Hotmoka). Data has been collected
     through logs and the \texttt{top} Linux utility, run in the device through the Android Device Bridge
-    (\texttt{adb}). Network usage has been collected through the app management page of Android and
+    (\texttt{adb}). Network usage has been collected through the app settings page of Android and
     the \texttt{vnstat} Linux utility.
   }
   \label{fig:mining_phase_experiments}
@@ -108,14 +122,16 @@ Mokaminter sits idle for about $99\%$ of the time, waiting at step~\ref{step:dea
 of Alg.~\ref{alg:deadline_mining}. Together with the very limited CPU and RAM costs
 (Fig.~\ref{fig:mining_phase_experiments}), it suggests that Mokaminter's battery use should be minimal.
 
+\subsection{Experiments in the wild}\label{subsec:experiments_in_the_wild}
+
 The experiments in Fig.~\ref{fig:mining_phase_experiments} have been performed
-in very controlled settings: the device has been aloowed continuous network
+in very controlled settings: the device has been allowed a continuous network
 connection, without random disconnections, with no extensive use of other
 apps competing with Mokaminter for resources. Moreover, we could use
 tools such as \texttt{adb} and \texttt{vnstat} for precise measurements and for
 computing non-obvious data such as the average time to answer each challenge.
 What Fig.~\ref{fig:mining_phase_experiments} is missing is an actual
-evaluation of mokaminter \emph{on the wild}: in real, distinct
+evaluation of Mokaminter \emph{in the wild}: in real, distinct
 devices concurrently used for casual
 applications during $24$ hours by non-expert users, with potential network
 black-outs and disconnections, in different countries. For that, we have
@@ -123,26 +139,30 @@ prepared the description of a mining experiment running for $24$ hours,
 that we have later asked friends and students to perform,
 autonomously\footnote{See the description of the experiment at \url{https://www.hotmoka.io/Mokaminter_EN.pdf}, exactly as it has been given to the participants.}
 The results are reported in Fig.~\ref{fig:mining_phase_experiments_wild}.
-These are less controlled than those in Fig.~\ref{fig:mining_phase_experiments}:
+These results are less controlled than those in Fig.~\ref{fig:mining_phase_experiments}:
 casual non-expert users have performed the experiment, without our intervention.
 They have continued using the phone during the day, they have moved in
 unpredictable ways and they probably lost the Internet connection a few times.
 However, that is exactly the goal of the experiment and
 why such data are valuable: they represent what
-we can expect for an actual use of Mokaminter, not what we see in the lab,
+we can expect from an actual use of Mokaminter, not what we see in the lab,
 under controlled environmental conditions.
 Moreover, the data reported in Fig.~\ref{fig:mining_phase_experiments_wild}
 is more limited than that in
 Fig.~\ref{fig:mining_phase_experiments}, since casual non-expert
 users could only send
-us what the standard \emph{settings} page of Android reports about a running
-application: they definitely could not be instructed to access and parse logs,
-run \texttt{adb} and \texttt{vnstat}. Moreover, that page is slightly different in
-different phones. It seems to use a time window in some phone, which could explain
-the $0~MB$ network data usage for some phone, incompatible with the fact that
-the phone has actually mined some cryptocurrency. The fully reliable number in
-Fig.~\ref{fig:mining_phase_experiments_wild} is the cryptocurrency one:
-it is written and verifiable in blockchain.
+us what the settings page of Android devices reports about each running
+application: they definitely could not be instructed to access and parse logs or
+run \texttt{adb}. Moreover, the settings page is slightly different in
+different devices. It seems to use a time window in some device, which could explain
+the $0~MB$ network data usage for some experiment, incompatible with the fact that
+the device has actually mined some cryptocurrency. The fully reliable number in
+Fig.~\ref{fig:mining_phase_experiments_wild} is exactly the cryptocurrency column:
+that is written and verifiable in blockchain. Globally, Fig.~\ref{fig:mining_phase_experiments_wild}
+shows that Mokaminter worked for unexperienced users, in different devices by different
+manufacturers. In all experiments, the user earned some cryptocurrency. No exceptions,
+unexpected termination or application non-responding errors have been reported and none
+appears in the Google Console page of Mokaminter.
 
 \begin{figure}[th]
   \begin{center}
@@ -175,11 +195,14 @@ it is written and verifiable in blockchain.
       Samsung Galaxy Tab S10 & T & Brazil & 0\% & 1.13~MB & 136.12\\\hline
       Huawei Nova 15 Max & P & Brazil & 0\% & 1.51~MB & 67.30\\\hline
       Samsung Galaxy Tab A7 Lite & T & Brazil & 0\% & 1.81~MB & 169.05\\\hline
+      Xiami Redmi 17 & P & Brazil & 2\% & 0.78~MB & 135.99\\\hline
+      Huawei Nova 15 Max & P & Brazil & 1\% & 1.02~MB & 149.23\\\hline
+      Xiami Poco X8 Pro & P & Brazil & 1\% & 1.77~MB & 67.29\\\hline
     \end{tabular}}
   \end{center}
   \caption{Results about the mining phase for the mainnet of the Hotmoka blockchain, during $24$ hours of mining,
     with a plot of $10000$ nonces, performed in the wild.
-    \emph{type} is the type of device (P for phone and T for tablet); \emph{country} is where
+    \emph{Type} is the type of device (P for phone and T for tablet); \emph{country} is where
     the device was during the experiment; \emph{CPU} is the
     percent of CPU power used for mining;
     \emph{network} is the amount of data exchanged;
@@ -193,11 +216,11 @@ it is written and verifiable in blockchain.
 Mokaminter has also been used during
 an international flight, with the minimal free internet connection
 on board. Even in this adverse condition, it worked and mined without problems.
-Finally, we have artificially triggered a network disconnection on a phone.
-As expected, the disconnection induced a lost in earned crypto that is
-directly proportional to its duration.
+Finally, we have artificially triggered network disconnections on a mobile device.
+As expected, such disconnections induced a lost in the amount of earned crypto that is
+directly proportional to the duration of the disconnection.
 
-In conclusion, these simple, yet limited experiments show that
-Mokaminter is actually working, in various internet conditions,
-and that its comsumption is minimal, in terms of bandwidth and
-battery usage.
+In conclusion, these experiments, both in the lab and in the wild, show that
+Mokaminter is actually working, in various internet conditions, for unexperienced users,
+in different devices,
+and that its comsumption is minimal, in terms of CPU, RAM, bandwidth and battery usage.

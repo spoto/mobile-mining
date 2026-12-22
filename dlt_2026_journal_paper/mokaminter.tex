@@ -138,6 +138,32 @@ or syntactically illegal nonces, in which case Mokamint bans the IP of the imper
 In any case, the impersonated miner or peer cannot lose anything because of the impersonation.
 It can actually win cryptocurrency.
 
+Replay attacks are not possible. Namely, if a honest miner has the chance to find the
+best nonce for a challenge and sends it to the peer as the corresponding deadline
+(Def.~\ref{def:deadline}), a malicious miner might well see that deadline online, understand that
+it is quite good and modify the public key identifier of the miner in its prolog
+$\pi$, by replacing it with its own public key. But that effort would be wasted,
+since the resulting deadline would represent a completely different nonce (Def.~\ref{def:nonce_construction}),
+with a completely different waiting time (Def.~\ref{def:challenge}),
+likely not so good as that found by the honest miner: peers would
+discard the modified deadline with a very high probability. Moreover, the
+actual implementation of deadlines includes the expected waiting time of the represented nonce,
+so that this attack would be immediately spotted by the peers
+and the malicious miner would be banned. See~\cite{Spoto26} for more details on this.
+
+When a new plot is created, the URI of a remote peer, as specified in Mokaminter (Fig.~\ref{subfig:mokaminter_add_miner}),
+is queried to fetch the chain identifier and the public key of the peer. They are needed to create
+the nonces in the plot, together with the public key of the miner itself (Def.~\ref{def:nonce_construction}).
+If the remote peer has been hacked, it might provide a wrong chain identifier or public key.
+The hacked peer might actually simulate the whole API of a peer, but perform no actual
+blockchain construction. This is a security issue in the sense that
+it might induce a miner to create
+a useless plot, which is an expensive operation that allocates space on disk for nothing.
+The same might occur by social engineering, inducing users to connect to
+malicious peers when configuring the plot construction (Fig.~\ref{subfig:mokaminter_add_miner}).
+There is no real solution to such attacks, that are not specific of Mokamint or proof of space,
+but might occur with any blockchain network.
+
 \vspace{0.5ex}\noindent\textbf{Usability considerations.}
 %
 A mobile app has quite different usability considerations than a desktop application.

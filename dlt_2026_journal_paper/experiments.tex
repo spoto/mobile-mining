@@ -125,17 +125,24 @@ autonomously\footnote{See the description of the experiment at \url{https://www.
 The results are reported in Fig.~\ref{fig:mining_phase_experiments_wild}.
 These are less controlled than those in Fig.~\ref{fig:mining_phase_experiments}:
 casual non-expert users have performed the experiment, without our intervention.
-they have continued using the app during the day, they have moved in
+They have continued using the phone during the day, they have moved in
 unpredictable ways and they probably lost the Internet connection a few times.
-However, that is exactly why such data are valuable: they represent what
-we can expect for an actual use of Mokaminter, not what we see in the lab.
+However, that is exactly the goal of the experiment and
+why such data are valuable: they represent what
+we can expect for an actual use of Mokaminter, not what we see in the lab,
+under controlled environmental conditions.
 Moreover, the data reported in Fig.~\ref{fig:mining_phase_experiments_wild}
 is more limited than that in
 Fig.~\ref{fig:mining_phase_experiments}, since casual non-expert
 users could only send
 us what the standard \emph{settings} page of Android reports about a running
 application: they definitely could not be instructed to access and parse logs,
-run \texttt{adb} and \texttt{vnstat}.
+run \texttt{adb} and \texttt{vnstat}. Moreover, that page is slightly different in
+different phones. It seems to use a time window in some phone, which could explain
+the $0~MB$ network data usage for some phone, incompatible with the fact that
+the phone has actually mined some cryptocurrency. The fully reliable number in
+Fig.~\ref{fig:mining_phase_experiments_wild} is the cryptocurrency one:
+it is written and verifiable in blockchain.
 
 \begin{figure}[th]
   \begin{center}
@@ -186,6 +193,9 @@ run \texttt{adb} and \texttt{vnstat}.
 Mokaminter has also been used during
 an international flight, with the minimal free internet connection
 on board. Even in this adverse condition, it worked and mined without problems.
+Finally, we have artificially triggered a network disconnection on a phone.
+As expected, the disconnection induced a lost in earned crypto that is
+directly proportional to its duration.
 
 In conclusion, these simple, yet limited experiments show that
 Mokaminter is actually working, in various internet conditions,

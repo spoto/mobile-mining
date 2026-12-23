@@ -9,11 +9,12 @@ anything inherently inferior in mining with a mobile device instead of a
 desktop computer.
 In the second category, the miner is running in a phone concurrently used by a real,
 unexperienced user for her daily activities. The goal is to understand if Mokaminter
-can actually work and mine in a real mobile device, in unpredictable and uncontrobllable
-environmental conditions, in particular in countries where the internet connection is
-not always reliable.
+can actually work and mine in a real mobile device, in unpredictable and uncontrollable
+environmental conditions, for instance in countries where the internet connection is
+not always reliable. These second category represents the actual usage scenario
+that the app will face.
 
-\subsection{Experiments in the lab}\label{sec:experiments_in_the_lab}
+\subsection{Experiments in the Lab}\label{sec:experiments_in_the_lab}
 
 We selected a mobile phone, a tablet and a desktop computer, all relatively old devices
 with limited resources. The mobile phone and
@@ -122,7 +123,7 @@ Mokaminter sits idle for about $99\%$ of the time, waiting at step~\ref{step:dea
 of Alg.~\ref{alg:deadline_mining}. Together with the very limited CPU and RAM costs
 (Fig.~\ref{fig:mining_phase_experiments}), it suggests that Mokaminter's battery use should be minimal.
 
-\subsection{Experiments in the wild}\label{subsec:experiments_in_the_wild}
+\subsection{Experiments in the Wild}\label{subsec:experiments_in_the_wild}
 
 The experiments in Fig.~\ref{fig:mining_phase_experiments} have been performed
 in very controlled settings: the device has been allowed a continuous network
@@ -131,13 +132,14 @@ apps competing with Mokaminter for resources. Moreover, we could use
 tools such as \texttt{adb} and \texttt{vnstat} for precise measurements and for
 computing non-obvious data such as the average time to answer each challenge.
 What Fig.~\ref{fig:mining_phase_experiments} is missing is an actual
-evaluation of Mokaminter \emph{in the wild}: in real, distinct
+evaluation of Mokaminter \emph{in the wild}: that is, in real, distinct
 devices concurrently used for casual
 applications during $24$ hours by non-expert users, with potential network
-black-outs and disconnections, in different countries. For that, we have
+disconnections, in different countries. For that, we have
 prepared the description of a mining experiment running for $24$ hours,
 that we have later asked friends and students to perform,
-autonomously\footnote{See the description of the experiment at \url{https://www.hotmoka.io/Mokaminter_EN.pdf}, exactly as it has been given to the participants.}
+autonomously\footnote{See the description of the experiment at
+\url{https://www.hotmoka.io/Mokaminter_EN.pdf}, exactly as it has been handed to the participants.}.
 The results are reported in Fig.~\ref{fig:mining_phase_experiments_wild}.
 These results are less controlled than those in Fig.~\ref{fig:mining_phase_experiments}:
 casual non-expert users have performed the experiment, without our intervention.
@@ -153,9 +155,12 @@ Fig.~\ref{fig:mining_phase_experiments}, since casual non-expert
 users could only send
 us what the settings page of Android devices reports about each running
 application: they definitely could not be instructed to access and parse logs or
-run \texttt{adb}. Moreover, the settings page is slightly different in
-different devices. It seems to use a time window in some device, which could explain
-the $0~MB$ network data usage for some experiment, incompatible with the fact that
+run \texttt{adb}\footnote{Some users even refused to take part in the simple evaluation,
+mistrusting the installation of a new app, even more because it deals with
+cryptocurrencies.}.
+Moreover, the settings page is slightly different in
+different devices. In some devices, it seems to use a time window, which could explain
+the $0~MB$ network data usage for some experiments, incompatible with the fact that
 the device has actually mined some cryptocurrency. The fully reliable number in
 Fig.~\ref{fig:mining_phase_experiments_wild} is exactly the cryptocurrency column:
 that is written and verifiable in blockchain. Globally, Fig.~\ref{fig:mining_phase_experiments_wild}

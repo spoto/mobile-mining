@@ -25,7 +25,9 @@ computational power.
 Fig.~\ref{fig:plotting_phase_experiments} reports results about the plotting phase.
 It confirms that this phase is expensive, as required, with a cost that grows linearly with the
 plot size, as expected since a plot is a collection of nonces
-(Fig.~\ref{fig:waiting_time}). Of course, a faster CPU, such as that of the desktop computer,
+(Fig.~\ref{fig:waiting_time}). The \texttt{top} utility shows that this phase uses
+all cores of the CPU at full speed for the whole duration of the plotting activity.
+Of course, a faster CPU, such as that of the desktop computer,
 builds the plot in a shorter time.
 For comparison, the average plot size used in the known part of the Hotmoka
 mainnet is $2257675$ nonces, at the moment.
@@ -170,6 +172,7 @@ unexpected termination or application non-responding errors have been reported a
 appears in the Google Console page of Mokaminter.
 
 \begin{figure}[th]
+  \vspace*{-2ex}
   \begin{center}
     {\small\begin{tabular}{|c|c|c||c|c|c|} \hline
       {\scriptsize\textbf{device}} & {\scriptsize\textbf{type}} & {\scriptsize\textbf{country}} & {\scriptsize\textbf{CPU}} & {\scriptsize\textbf{network}} & {\scriptsize\textbf{earnings}} \\\hline\hline
@@ -187,7 +190,7 @@ appears in the Google Console page of Mokaminter.
       Motorola edge 40 neo & P & {\scriptsize Madagascar} & 6\% & 2.20~MB & 170.25 \\\hline
       Samsung Galaxy S22 & P & Spain & 1\% & 0.88~MB & 67.69\\\hline
       Samsung Galaxy S25 Ultra & P & Brazil & 0\% & 0.67~MB & 67.54\\\hline
-      ??? & P & Brazil & 0\% & 1.14~MB & 67.55\\\hline
+      Samsung Galaxy S24 & P & Brazil & 0\% & 1.14~MB & 67.55\\\hline
       Xiami Poco X4 & P & Brazil & 0\% & 0.12~MB & 67.48\\\hline
       Motorola Moto G17 & P & Brazil & 1\% & 0.55~MB & 102.02\\\hline
       Xiami Redmi 17 & P & Brazil & 2\% & 0.15~MB & 67.32\\\hline
@@ -203,17 +206,21 @@ appears in the Google Console page of Mokaminter.
       Xiami Redmi 17 & P & Brazil & 2\% & 0.78~MB & 135.99\\\hline
       Huawei Nova 15 Max & P & Brazil & 1\% & 1.02~MB & 149.23\\\hline
       Xiami Poco X8 Pro & P & Brazil & 1\% & 1.77~MB & 67.29\\\hline
+      Samsung Galaxy Tab S10 Lite & T & Brazil & 0\% & 1.89~MB & 169.02\\\hline
+      Samsung Galaxy A57 & P & Brazil & 2\% & 2.12~MB & 272.05\\\hline
     \end{tabular}}
   \end{center}
   \caption{Results about the mining phase for the mainnet of the Hotmoka blockchain, during $24$ hours of mining,
     with a plot of $10000$ nonces, performed in the wild.
-    \emph{Type} is the type of device (P for phone and T for tablet); \emph{country} is where
-    the device was during the experiment; \emph{CPU} is the
+    \emph{Type} is P for phone and T for tablet; \emph{country} is where
+    the device was during the test; \emph{CPU} is the
     percent of CPU power used for mining;
     \emph{network} is the amount of data exchanged;
     \emph{earnings} is the amount of crypto
-    earned (expressed in \emph{moka}s). Data has been collected
-    through the Android settings page on each respective device.
+    earned (in \emph{moka}s). Data has been collected
+    through the device's settings page.
+    Experiments have been performed in the second half of 2026
+    and are reported here in chronological order (oldest to newest).
   }
   \label{fig:mining_phase_experiments_wild}
 \end{figure}

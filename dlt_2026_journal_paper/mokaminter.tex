@@ -3,28 +3,20 @@
 Mokaminter is our new app for mining for any blockchain based on Mokamint,
 with proof of space.
 It creates and maintains a list of remote miners, each connected
-to a peer of the same or of different blockchains.
+to a peer of a blockchain network, not necessarily the same for all miners.
 Mokaminter is an open-source app for Android, distributed
 on Google Play~\cite{mokaminter-google-play} under
 the Apache 2.0 license. Its source code is available at~\cite{mokaminter-source-code}.
 An iPhone version might be eventually available,
 but it is more difficult to build since
 it cannot leverage existing Java libraries from desktop miners.
-Moreover, Apple explicitly forbids the development of mining apps,
+Moreover, Apple explicitly forbids the development of mining apps\footnote{See rule 3.1.5
+at \url{https://developer.apple.com/app-store/review/guidelines/#cryptocurrencies}:
+\emph{Apps may not mine for cryptocurrencies unless the processing is performed off device}.
+We thank \'Etienne Payet for pointing us to this rule.},
 probably in order to avoid the (explicit or hidden) exploitation of CPU
-power to perform the proof of work.
-
-Mokaminter works for blockchains built through
-the Mokamint generic engine~\cite{mokamint-source-code} (see Fig.~\ref{fig:mining}), that implements
-the proof of space algorithm in~\cite{Spoto25,Spoto26}. Mokamint
-implements the networking and consensus layers of
-a blockchain, while the application layer is left generic and can be built on top.
-This idea of a pluggable application layer has been borrowed from Tendermint~\cite{Kwon14}.
-Currently, there exist Mokamint applications for Hotmoka~\cite{hotmoka}, a software layer
-for running Solidity-like smart contracts in a subset of Java~\cite{Spoto19}, and
-for a ledger functionally
-equivalent to Bitcoin~\cite{bitcoin-mokamint}. Therefore Mokaminter mines, at the moment,
-for either of those blockchains, with more to come in the future.
+power to perform the proof of work. This would legally bind also an iPhone version of Mokaminter,
+although it works with proof of space.
 
 \begin{figure}[t]
   \centering
@@ -41,7 +33,7 @@ for either of those blockchains, with more to come in the future.
     \caption{If the user requests a new miner, Mokaminter creates a key pair (12 words)
       or allows the user to specify an existing one. The size of the plot must be specified
       (in nonces). The suggested default URI of the peer (\emph{endpoint})
-      can be replaced, if desired.}
+      is that of a Hotmoka peer and can be replaced, if desired.}
     \label{subfig:mokaminter_add_miner}
   \end{subfigure}
   \hfill
@@ -56,20 +48,23 @@ for either of those blockchains, with more to come in the future.
   \label{fig:mokaminter1}
 \end{figure}
 
+\subsection{Usage Scenario}\label{subsec:scenario}
+
 At start-up, Mokaminter has no miners active by default and suggests the creation of a new one
 (Fig.~\ref{subfig:mokaminter_start}). By clicking on the \emph{Add Miner} button, a new screen
 appears (Fig.~\ref{subfig:mokaminter_add_miner}), that allows one to specify the URI (Universal
 Resource Identifier) of the peer
 that the miner will work for, the size of the plot (in number of nonces) and the key that identifies
 the miner (represented as $12$ words, as usual from Bitcoin's time~\cite{Antonopoulos23}). The latter
-can be created as new or imported, if the user already has one.
+can be freshly created or imported, if the user already has one.
 Before actually creating the plot, Mokaminter asks for confirmation (Fig.~\ref{subfig:mokaminter_confirm}),
 warning the user about the disk space that will be deserved to the new plot file.
 If the user confirms the creation of the plot, the latter can take quite some time (Fig.~\ref{subfig:mokaminter_plotting}),
-but it is performed only once per miner. The process runs in background, hence the user can switch to other
+but it is performed only once per miner. The process runs in the background, hence the user can switch to other
 apps in the meanwhile. Once the plot is completed, Mokaminter switches to the mining phase (Fig.~\ref{subfig:mokaminter_mining}),
-when it consumes almost no CPU and no battery. Also that phase occurs in background, hence
-the user can use other apps in the meanwhile. Eventually, mining leads to earning some cryptocurrency, as
+when it consumes almost no CPU, RAM and battery and exchanges very little data
+for networking. Also that phase occurs in the background, hence
+the user can switch to other apps in the meanwhile. Eventually, mining leads to earning some cryptocurrency, as
 the user will see in the \emph{balance} field of the miner (Fig.~\ref{subfig:mokaminter_balance}). This cryptocurrency
 is associated to the key of the miner chosen in Fig.~\ref{subfig:mokaminter_add_miner}
 and can be used in a way that depends on the application running on top of
@@ -83,7 +78,8 @@ then it can be used to pay for the installation of smart contracts or for callin
     \includegraphics[width=\textwidth]{pictures/mokaminter_plotting}
     \caption{Mokaminter creates the plot file, by creating the requested
       number of nonces according to the steps in Def.~\ref{def:nonce_construction}.
-      This can take long, up to one hour for $10000$ nonces, and requires
+      This can take long, depending on the power of the device,
+      from a few minutes up to one hour for $10000$ nonces, and requires
       computational resources, but it is performed only once.}
     \label{subfig:mokaminter_plotting}
   \end{subfigure}
@@ -106,21 +102,29 @@ then it can be used to pay for the installation of smart contracts or for callin
     \includegraphics[width=\textwidth]{pictures/mokaminter_balance}
     \caption{After some time (hours, days), the amount of cryptocurrency earned
       while mining increases, as reflected in the field \emph{balance}
-      (in the picture, for Hotmoka, one \emph{moka} is $10^{21}$ crypto units).}
+      (in the picture, for Hotmoka, one \emph{moka} is $10^{21}$ crypto units).
+      In the meanwhile, the user can add tiles for more miners, possibly
+      for other blockchains. They will all work concurrently.}
     \label{subfig:mokaminter_balance}
   \end{subfigure}
   \caption{The creation of the plot file and the subsequent mining phase with Mokaminter.}
   \label{fig:mokaminter2}
 \end{figure}
 
-\vspace{0.5ex}\noindent\textbf{Security considerations.}
-%
+Note that Mokaminter, by design, always performs its actions
+in the background, with an Android service,
+both during the plotting phase and the mining phase. It is not foreseen its use
+with a foreground process, which would be against Android's design patterns
+for long-running actions.
+
+\subsection{Security Considerations}\label{subsec:security}
+
 A lost or stolen device is a relatively frequent event.
 If private keys were kept in the device, who finds
 or steals the device could also steal the cryptocurrency accumulated while mining with such keys.
 Therefore, Mokaminter does not store private keys.
-Namely, only the public key is needed to create the plot (Def.~\ref{def:nonce_construction}), and
-the app can forget the private key after the key pair has been created
+Namely, only the public key is needed to create a plot (Def.~\ref{def:nonce_construction}), and
+the app forgets the associated private key after a key pair has been created
 (Fig.~\ref{subfig:mokaminter_add_miner}). This entails, however,
 that the user must not lose the $12$ words that represent the whole key pair,
 or otherwise the earned crypto becomes inaccessible.
@@ -128,7 +132,7 @@ or otherwise the earned crypto becomes inaccessible.
 The use of the miner's \emph{public} key for the construction of its nonces
 (step.~\ref{step:nonce_construction:seed}
 of Def.~\ref{def:nonce_construction}), instead of the private key,
-allows miners to create plots with no need to divulge the private key of the peer.
+is explicitly meant for allowing miners to create the plots without knowledge of the private key of the peer.
 This might also seem a security issue, since anyone can impersonate a miner or a peer.
 But that impersonation could only be beneficial for the impersonated miner or peer:
 the impersonator might create nonces that are so good to win
@@ -150,9 +154,9 @@ likely not so good as that found by the honest miner: peers would
 discard the modified deadline with a very high probability. Moreover, the
 actual implementation of deadlines includes the expected waiting time of the represented nonce,
 so that this attack would be immediately spotted by the peers
-and the malicious miner would be banned. See~\cite{Spoto26} for more details on this.
+and the malicious miner would be banned. See~\cite{Spoto26} for more details.
 
-When a new plot is created, the URI of a remote peer, as specified in Mokaminter (Fig.~\ref{subfig:mokaminter_add_miner}),
+When a new plot is created, the URI of a remote peer, as specified in Fig.~\ref{subfig:mokaminter_add_miner},
 is queried to fetch the chain identifier and the public key of the peer. They are needed to create
 the nonces in the plot, together with the public key of the miner itself (Def.~\ref{def:nonce_construction}).
 If the remote peer has been hacked, it might provide a wrong chain identifier or public key.
@@ -162,35 +166,36 @@ it might induce a miner to create
 a useless plot, which is an expensive operation that allocates space on disk for nothing.
 The same might occur by social engineering, inducing users to connect to
 malicious peers when configuring the plot construction (Fig.~\ref{subfig:mokaminter_add_miner}).
-There is no real solution to such attacks, that are not specific of Mokamint or proof of space,
+There is no real solution to such attacks, that are not specific of Mokaminter or proof of space,
 but might occur with any blockchain network.
 
-\vspace{0.5ex}\noindent\textbf{Usability considerations.}
-%
-A mobile app has quite different usability considerations than a desktop application.
+\subsection{Usability Considerations}\label{subsec:usability}
+
+A mobile app has quite different usability considerations from a desktop application.
 A first one is about feedback.
 A desktop user can check warnings, error messages and logs.
 In a mobile app, this is possible
 but uncomfortable for most users. Therefore, Mokaminter gives feedback through
-a heartbeat effect at each challenge, to inform the user that it is
-actually mining. Moreover, network disconnection
-turns the miner's tile gray in the list of miners.
-%
+a heartbeat effect, blinking at each challenge, to inform the user that it is
+actually mining (Fig.~\ref{subfig:mokaminter_mining}). Moreover, a network disconnection
+shades the miner's tile in the list of miners.
+
 Another usability issue is related to the insertion of the
 $12$ words, to import an existing key pair.
 This is frustrating and error-prone with the software keyboard of a mobile device.
 Thus, Mokaminter autocompletes words while typing.
-%
+
 A last issue is the risk of specifying a plot dimension that is
 too large to complete the plot's creation in a reasonable time:
 this would hang the device and drain its battery, unless the user knows
-how to kill an application in Android, which might not necessarily be the case.
+how to kill an application in Android, a simple action that might nevertheless
+be beyond the abilities of most unexperienced users.
 To avoid this risk,
 Mokaminter imposes a maximum plot dimension, that the user can override
 from its configuration page.
 
-\vspace{0.5ex}\noindent\textbf{Technical considerations.}
-%
+\subsection{Technical Considerations}\label{subsec:technical}
+
 Mokaminter uses websockets for network connections,
 that perfectly match the continuous, bidirectional flow of challenges
 and answers (Fig.~\ref{fig:mining}). But network connection in a
@@ -198,17 +203,19 @@ mobile device may be relatively unstable (thick walls, tunnels, network switches
 Mokaminter tries to reconnect if the connection is lost or
 if it has not received any challenge for some time. If reconnection fails, it
 tries again after a minute, to avoid draining the battery with too
-frequent attempts. Background mining execution and battery optimization
+frequent attempts.
+
+Long-running background plotting and mining
 are a complication solved through the official
 Android good practice~\cite{background-tasks}
 that ensures a background task to run continously,
 leveraging either a \texttt{WorkManager} or a \texttt{JobService}, depending on the
 Android version, together with a foreground notification.
-Nevertheless, most modern Android systems tend to be
+Nevertheless, the most modern Android versions tend to be
 extremely restrictive with background tasks.
 Phone manufacturers often add extra constraints. As a consequence,
-many modern phones turn Mokaminter off after a few days of mining.
+many modern phones might turn Mokaminter off after a few days of mining.
 If this happens, it is enough for the user
-to turn it on again by placing it back in the foreground shortly.
+to turn it on again by placing it back to the foreground for a second.
 A better solution does not seem in sight, at the moment.
 

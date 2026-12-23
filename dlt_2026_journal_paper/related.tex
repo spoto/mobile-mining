@@ -113,8 +113,9 @@ is the proof of space peer used in this paper, to which our mobile miner Mokamin
 Mokamint is not just a reengineering of Signum: it actually adds genericity to the software architecture
 of the peer. Namely, Mokamint has no fixed set of transactions, nor cryptocurrency, nor gas metering, since these
 are specific to the application layer that runs on top of Mokamint, and that can be instantiated, for instance, to
-run Hotmoka~\cite{OlivieriST25} or even Bitcoin itself, with proof of space consensus
-(see~\cite{Spoto26}). This genericity feature is not present in Signum but
+run Hotmoka~\cite{OlivieriST25} or even Bitcoin itself,
+with proof of space consensus~\cite{Spoto26,bitcoin-mokamint}.
+This genericity feature is not present in Signum but
 has been used before in blockchain technology.
 For instance, the original Bitcoin peer could work in a \emph{light} mode
 where it does not perform mining but only keeps limited information about the

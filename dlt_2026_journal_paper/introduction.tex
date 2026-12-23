@@ -22,7 +22,7 @@ This description is also generic \wrt{} the mining algorithm.
 Bitcoin pioneered proof of work~\cite{DworkN92},
 while more modern blockchains mostly use
 proof of stake~\cite{Kwon14}, and this paper focuses on proof
-of space~\cite{Spoto25}.
+of space, in the version presented in~\cite{Spoto25,Spoto26}.
 In Bitcoin's proof of work,
 minted blocks carry evidence of the performance of some computational
 work needed for their creation. The more this work, the higher the
@@ -37,15 +37,17 @@ only a restricted set of peers (\emph{validators}) may create blocks.
 This actually makes mining cheaper, efficient and ecologically sustainable.
 Non-validators may stake on the success of validators, which introduces some
 decentralization. Nevertheless,
-proof of stake remains generally considered as a more centralized algorithm than proof of work.
+proof of stake is generally considered as a more centralized algorithm than proof of work.
 Still, it is the most used mining algorithm.
-The idea of proof of space~\cite{AbusalahACKPR17,AtenieseBFG14,CohenP19,DziembowskiFKP15,ParkKFGAP18,RenD16,Spoto25}
+The idea of proof of space~\cite{AbusalahACKPR17,AtenieseBFG14,CohenP19,DziembowskiFKP15,ParkKFGAP18,RenD16,Spoto25,Spoto26}
 is that blocks carry evidence
 of the allocation of large data on disk, used for their creation.
 The larger that data, the higher the likelihood that
 blocks get included in the best chain. Proof of space is decentralized like
 Bitcoin's proof of work and ecological like proof of stake, since no CPU computation is involved
-in mining.
+in mining. In particular, this article considers proof of space as described
+in~\cite{Spoto25,Spoto26} and implemented in the software of a Mokamint
+peer~\cite{Spoto26,mokamint-source-code}.
 
 This paper focuses on \emph{mobile mining}, that is,
 on mining with a mainstream mobile device (typically, a phone or tablet).
@@ -76,16 +78,20 @@ This paper makes the following contributions:
 \item it presents mobile mining, its power and limitations;
 \item it shows how proof of space emerges as a niche solution, less sensitive
   to such limitations;
-\item it presents Mokaminter, our actual Android app for mobile mining with proof of space;
-\item it reports experiments with Mokaminter, discussing its minimal CPU, RAM and data exchange costs
-  and its battery use, and showing the amount of crypto earned with different devices.
+\item it presents Mokaminter, our actual Android app for mobile mining for
+  Mokamint peers, implementing proof of space;
+\item it reports experiments with Mokaminter, discussing its minimal CPU,
+  RAM and network data exchange costs and consequent minimal battery use,
+  showing the amount of crypto earned with different devices, in controlled
+  conditions and in the wild.
 \end{enumerate}
 %
 It must be clear that Mokaminter is a miner for mobile devices, not a blockchain
 peer: it does not hold nor exchange blocks, it does not host the blockchain,
 it does not use a database: all that would be prohibitive on a mobile device.
 Mokaminter just connects and mines for an external peer that keeps the blockchain
-and takes part in the constuction of new blocks, with the help of its connected miners.
+and takes part in the construction of new blocks, with the help of its connected miners
+(the mobile ones as well as the traditional desktop ones).
 
 The rest of this paper is organized as follows.
 Sec.~\ref{sec:related_work} discusses related work.
@@ -103,3 +109,4 @@ section (Sec.~\ref{sec:related_work}), reports a more detailed description of Mo
 proof of space algorithm (Sec.~\ref{sec:pos}), describes the actual use of the Mokaminter app,
 with pictures of its use
 (Sec.~\ref{sec:mokaminter}), and reports expanded experiments (Sec.~\ref{sec:experiments}).
+Globally, the material in this paper is around 50\% larger than that in the workshop paper.

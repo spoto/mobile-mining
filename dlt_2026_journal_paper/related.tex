@@ -1,9 +1,24 @@
 \section{Related Work}\label{sec:related_work}
 
+\subsection{Proof of Work and Proof of Stake}\label{subsec:related_work_stake}
+
 The original proof of work mining algorithm of Bitcoin~\cite{DworkN92,Nakamoto08}
 is a brute-force technique that requires miners to perform an expensive
 CPU-bound computation. As a consequence, the electricity consumption of the
 Bitcoin network has skyrocketed along the years.
+
+Proof of stake's success started with Tendermint~\cite{CasonFM0BP21,Kwon14}.
+Beyond the relevance of the algorithm, which, in many flavors, is currently
+the most used for achieving consensus, it is important to highlight that
+the Tendermint tool introduced a notion of genericity in the software architecture
+of the peer, that separates networking and consensus (provided by Tendermint)
+from the definition of the transactions and of their semantics, the so-called
+application running on top of Tendermint. This idea allows one to recycle the same consensus
+engine for different blockchain applications and has been applied also
+to our Mokamint engine for proof of space, to which Mokaminter connects,
+as it will be discussed in Sec.~\ref{sec:pos}.
+
+\subsection{Proof of Space}\label{subsec:related_space}
 
 Proof of space is an alternative mining algorithm where disk (currently SSD) space
 is used instead of CPU power.
@@ -56,6 +71,8 @@ that they still hold data in the committed space.
 While Chia is fully-permissionless, Filecoin is
 quasi-permissionless: anybody can participate, but under some requirements.
 
+\subsection{Signum}\label{subsec:related_signum}
+
 Our work leverages the proof of space algorithm of Signum~\cite{SignumPlotting}, previously Burstcoin.
 In Signum, a preliminary \emph{plotting phase}, that must be expensive, allocates large data on disk,
 which is later used in a cheap \emph{mining phase} to quickly answer
@@ -80,8 +97,8 @@ or minutes. Specialized hardware might change this in the future but, at the mom
 of an FPGA implementation of the shabal algorithm~\cite{DetreyGK10} used by Signum.
 No ASIC implementation is known. Moreover, what must be implemented in hardware is much more than
 the shabal hashing
-algorithm: it is a complex, iterative algorithm that we will formalize it in Def.~\ref{def:nonce_construction}
-and Def.~\ref{def:plot}. From its inception in~2014 to
+algorithm: it is a complex, iterative and minimization algorithm (Def.~\ref{def:nonce_construction}
+and Fig.~\ref{fig:waiting_time}). From its inception in~2014 to
 the present day, Signum has only been mined with proof of space.
 Signum was initially presented very informally and its source code was its only
 actual definition. It was so difficult to understand its inner workings that~\cite{ParkKFGAP18}
@@ -89,14 +106,14 @@ warned about a potential block-grinding attack in Signum, but could not prove it
 a formalization was missing. Only recently a formalization for Signum has been provided~\cite{Spoto25,Spoto26},
 which allowed to prove, for instance, that no block-grinding attack is actually possible with Signum.
 
+\subsection{Mokamint}\label{subsec:mokamint}
+
 Mokamint~\cite{Spoto26,mokamint-source-code},
-is the proof of space peer used in this paper, to which our mobile miner Mokakinter connects.
-Mokamint is not just a reengineering of Signum, since it adds genericity to the software architecture
-of the peer: Mokamint has no fixed set of transactions, cryptocurrency or gas metering, since these
-are specific to the application layer that runs on top of Mokamint, and that allows for instance to
-instantiate the application layer of
-Mokamint to run Hotmoka~\cite{OlivieriST25} or even Bitcoin itself,
-with proof of space consensus
+is the proof of space peer used in this paper, to which our mobile miner Mokaminter connects.
+Mokamint is not just a reengineering of Signum: it actually adds genericity to the software architecture
+of the peer. Namely, Mokamint has no fixed set of transactions, nor cryptocurrency, nor gas metering, since these
+are specific to the application layer that runs on top of Mokamint, and that can be instantiated, for instance, to
+run Hotmoka~\cite{OlivieriST25} or even Bitcoin itself, with proof of space consensus
 (see~\cite{Spoto26}). This genericity feature is not present in Signum but
 has been used before in blockchain technology.
 For instance, the original Bitcoin peer could work in a \emph{light} mode
@@ -116,6 +133,8 @@ as an external component, possibly connected through a network. In Tendermint,
 blockchain peer and application communicate through an application programming interface (API).
 Tendermint only supports a Byzantine consensus algorithm, which has been used, for instance, to implement
 a proof of stake consensus network such as Cosmos~\cite{cosmos_web}.
+
+\subsection{Mobile Mining}\label{subsec:related_mobile}
 
 There is a lack of scientific research on the use of mobile devices for blockchain mining.
 In~\cite{LeePSB20}, a system is proposed to build local
@@ -145,5 +164,4 @@ mobile dashboards to cloud pool miners~\cite{ctpool-google-play,viabtc-google-pl
 the app is just monitoring),
 or dubious games that promise crypto in exchange of solving tasks
 or watching ads~\cite{bitcoinminerearnrealcrypto-google-play,cryptofortunetycoonbtcminer-google-play}.
-In particular, our search did not find any app for mining \emph{in} a mainstream mobile device.
-
+In particular, our search did not find any app for mining in a mainstream mobile device.

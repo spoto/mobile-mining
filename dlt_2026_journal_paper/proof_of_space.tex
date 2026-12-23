@@ -1,15 +1,16 @@
 \section{Mokamint and its Proof of Space Mining Algorithm}\label{sec:pos}
 
-Mokamint uses a mining algorithm based on a specific instance of proof of space,
+Mokamint, the peer to which the Mokaminter app connects,
+uses a mining algorithm based on a specific instance of proof of space,
 derived from Signum's~\cite{signum}. Its formalization has already been published elsewhere~\cite{Spoto25,Spoto26}.
 Therefore, this section
 reports only the part of the formalization that is useful for understanding how the Mokaminter
 app works. The reader is referred to~\cite{Spoto25,Spoto26} for more details.
 
-\vspace{0.5ex}\noindent\textbf{Plotting phase.}
+\subsection{Plotting phase}\label{subsec:plotting_phase}
 %
-Each miner runs the plotting phase first and only once, before strating mining,
-in order to create a large \emph{plot file} on disk.
+Each miner runs the plotting phase first and only once, before starting mining,
+in order to create a large plot file on disk.
 This phase must be expensive, so that the plot cannot be recomputed on the fly during the
 subsequent mining phase, between the construction of a block and that of the subsequent block,
 and must remain on disk.
@@ -112,7 +113,7 @@ and a byte array split into $4096$ \emph{scoops}. Each scoop is a pair of hashes
 \end{figure}
 %
 A \emph{prolog} identifies the parties involved in mining: the peer and the miner
-(thorugh their public key) and the chain identifier (a string)
+(through their public key) and the chain identifier (a string)
 of the blockchain for which mining will be performed.
 %
 \begin{definition}[Prolog]\label{def:prolog}
@@ -132,12 +133,14 @@ of the blockchain for which mining will be performed.
 \end{definition}
 %
 Each nonce and consequently each plot is \emph{for a given prolog $\pi$}.
-Therefore, a miner cannot use the same plot for mining for more peers or for more blockchains.
+Therefore, a miner cannot use the same plot for mining for more peers or for more blockchains,
+which protects from replay attacks.
+
 Def.~\ref{def:nonce_construction} formalizes the construction of a nonce,
 given its progressive number $p$ and prolog $\pi$.
 It computes a sequence of hashes from a $\seed$ that includes $p$ and $\pi$
 (steps~\ref{step:nonce_construction:seed} and~\ref{step:nonce_construction:first_hash},
-where $\bowtie$ is the concatenation of elements to build a sequence).
+where $\bowtie$ is concatenation of bytes).
 It constructs a \emph{final} hash as a digest of
 all such hashes (step~\ref{step:nonce_construction:final_hash}) that uses to modify
 the original sequence of hashes (step~\ref{step:nonce_construction:modify}, where $\xor$
@@ -171,10 +174,14 @@ time/memory tradeoff attack~\cite{ParkKFGAP18}.
   \end{enumerate}
 \end{definition}
 %
-The algorithm in Def.~\ref{def:nonce_construction} is expensive as soon as an expensive
-hashing algorithm is used, such as shabal256. Sec.~\ref{sec:experiments} confirms this experimentally.
+The goal of the algorithm in Def.~\ref{def:nonce_construction} is just to be
+expensive as soon as an expensive
+hashing algorithm is used, such as shabal256, and
+to make it impossible to skip some step and build some scoop without performing the
+whole algorithm steps. Sec.~\ref{sec:experiments} confirms, experimentally,
+its expensive cost.
 
-\vspace{0.5ex}\noindent\textbf{Mining phase.}
+\subsection{Mining phase}\label{subsec:mining_phase}
 %
 The mining phase starts immediately after the plotting phase. It must be quick and cheap.
 Whenever a peer wants to expand the best chain of blocks $\xi$ with
@@ -184,9 +191,10 @@ it derives from $\xi$ a \emph{challenge} that sends to its miners
 the challenge to find the nonce with the minimal waiting time among those
 in its plot (Fig.~\ref{fig:waiting_time}) and sends it to the peer as its answer
 (Fig.~\ref{fig:mining}).
-The peer selects the nonce with the minimal waiting time
+The peer further selects the nonce with the minimal waiting time
 among those received from its miners, use it to build \textbf{next}, waits for the
-waiting time (as required by a consensus rule, or otherwise \textbf{next} would be invalid)
+waiting time (as required by a consensus rule~\cite{Spoto25,Spoto26},
+or otherwise \textbf{next} would be invalid)
 and then gossips \textbf{next} to its peers.
 That is, the miner that provided the nonce with the minimal waiting time wins the
 competition.
@@ -258,7 +266,8 @@ for that challenge among those in the precomputed plot stored on disk
 corresponding to that nonce (step~\ref{step:deadline_mining:compute_deadline}).
 At step~\ref{step:deadline_mining:minimize}, this algorithm
 consults only the $i$\textit{th} scoops to compute the waiting time
-(Fig.~\ref{fig:waiting_time}) and that is why that step is cheap and quick.
+(Fig.~\ref{fig:waiting_time}) and that is why that step is cheap and quick
+and requires a reduced disk activity.
 As a consequence, the life of a miner consists almost only in waiting, idle,
 at step~\ref{step:deadline_mining:wait}: it does not perform almost any
 CPU computation nor disk activity.
@@ -272,6 +281,8 @@ tranforms them back into nonces, selects that with the minimal waiting time
 deadline, hoping to have been the fastest among all peers. For further details on the peer's side,
 and the structure of the blocks and of the blockchain, please refer to~\cite{Spoto25,Spoto26}.
 As far as miners are concerned, all is described in this section.
+
+\subsection{Generic Architecture}\label{subsec:genericity}
 
 Note that there was no reference to transactions in this section, nor to cryptocurrency.
 As foreseen in Sec.~\ref{sec:introduction}, miners (including Mokaminter) are
@@ -287,8 +298,8 @@ it is always the same, for all blockchain applications. The same miner might act
 to more blockchains and mine for all of them, concurrently,
 with distinct plots, one for each blockchain, each
 containing nonces built from the chain identifier of the blockchain it will be used for
-(Def.~\ref{def:nonce_construction}). This is actually already possible with the Mokaminter app
-for mining.
+(Def.~\ref{def:nonce_construction}) and from te public key of the different peer
+it connects to. This is actually already possible with the Mokaminter app for mining.
 
 \begin{figure}[t]
   \begin{center}
@@ -329,9 +340,9 @@ for mining.
       \draw (1.5,2.25) node {{\small API}};
     \end{tikzpicture}
   \end{center}
-  \caption{The generic architecture of Mokamint, a generic blockchain peer.
+  \caption{The architecture of Mokamint, a generic blockchain peer.
     It is a more detailed view of Fig.~\ref{fig:mining}.
     Peer, miner(s) and application are separate software
     components, possibly running in distinct machines connected through a network.
-    Miners are not interested in te actual application that is running on top of Mokamint.}\label{fig:genericity}
+    Miners are not interested in the actual application that is running on top of Mokamint.}\label{fig:genericity}
 \end{figure}

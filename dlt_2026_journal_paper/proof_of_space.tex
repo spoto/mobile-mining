@@ -276,7 +276,7 @@ Sec.~\ref{sec:experiments} confirms this experimentally.
 
 This article is interested on the miner's side only, that performs Alg.~\ref{alg:deadline_mining}.
 It does not discuss instead much of the peer's side, that receives deadlines from the miners,
-tranforms them back into nonces, selects that with the minimal waiting time
+transforms them back into nonces, selects that with the minimal waiting time
 (Fig.~\ref{fig:waiting_time}), waits for that time to elapse and finally publishes a new block with that
 deadline, hoping to have been the fastest among all peers. For further details on the peer's side,
 and the structure of the blocks and of the blockchain, please refer to~\cite{Spoto25,Spoto26}.
@@ -298,7 +298,7 @@ it is always the same, for all blockchain applications. The same miner might act
 to more blockchains and mine for all of them, concurrently,
 with distinct plots, one for each blockchain, each
 containing nonces built from the chain identifier of the blockchain it will be used for
-(Def.~\ref{def:nonce_construction}) and from te public key of the different peer
+(Def.~\ref{def:nonce_construction}) and from the public key of the different peer
 it connects to. This is actually already possible with the Mokaminter app for mining.
 
 \begin{figure}[t]
